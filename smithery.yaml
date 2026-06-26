@@ -1,0 +1,33 @@
+# Smithery.ai listing for hyre-mcp (stdio, published to npm as `hyre-mcp`).
+# https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      svmPrivateKey:
+        type: string
+        title: Solana Private Key (base58)
+        description: >-
+          Base58-encoded Solana private key for a funded wallet (USDC for
+          payments + a little SOL for gas). Auto-pays x402 micropayments per
+          tool call. Leave empty to receive 402 payment requirements instead
+          of live data.
+      hyreApiUrl:
+        type: string
+        title: HYRE API URL
+        description: Override the HYRE MPP API base URL.
+        default: https://mpp.hyreagent.fun
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'hyre-mcp'],
+      env: {
+        ...(config.svmPrivateKey ? { SVM_PRIVATE_KEY: config.svmPrivateKey } : {}),
+        ...(config.hyreApiUrl ? { HYRE_API_URL: config.hyreApiUrl } : {})
+      }
+    })
+  exampleConfig:
+    svmPrivateKey: ""
+    hyreApiUrl: https://mpp.hyreagent.fun

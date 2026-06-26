@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cryptoeights/hyre-mcp",
+  "description": "13 Solana DeFi tools — PumpFun, wallet PnL, Meteora LP, TVL, yields, NL ask — paid via x402 USDC.",
+  "version": "2.0.2",
+  "repository": {
+    "url": "https://github.com/cryptoeights/hyre-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://hyreagent.fun",
+  "icons": [
+    {
+      "src": "https://hyreagent.fun/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://hyreagent.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "hyre-mcp",
+      "version": "2.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SVM_PRIVATE_KEY",
+          "description": "Base58-encoded Solana private key for a funded wallet (needs USDC for payments + a little SOL for gas). Used to auto-pay x402 micropayments. If omitted, tools return the 402 payment requirements instead of live data.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "HYRE_API_URL",
+          "description": "Override the HYRE MPP API base URL. Defaults to the production endpoint.",
+          "isRequired": false,
+          "default": "https://mpp.hyreagent.fun"
+        }
+      ]
+    }
+  ]
+}
